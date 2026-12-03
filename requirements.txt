@@ -1,0 +1,15 @@
+# Tested with Python 3.12, torch 2.13 + CUDA 13.0. Install torch matching your CUDA first.
+torch>=2.1
+# 2D Gaussian rasterization (CUDA kernels are JIT-compiled on first use: needs nvcc + ninja)
+gsplat==1.5.3
+ninja
+numpy>=2.0           # NumPy 2 type promotion; the release was validated bit-exact with it
+scipy
+safetensors
+PyYAML
+einops
+huggingface_hub
+opencv-python-headless
+matplotlib
+imageio
+imageio-ffmpeg

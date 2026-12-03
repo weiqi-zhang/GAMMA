@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gamma-4d"
+version = "1.0.0"
+description = "GAMMA inference: feed-forward 4D Gaussian reconstruction from posed monocular video"
+readme = "README.md"
+license = "MIT AND Apache-2.0 AND BSD-3-Clause AND CC-BY-NC-4.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "gamma4d/_vendor/*/LICENSE*"]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "gsplat==1.5.3",
+    "ninja",
+    "numpy>=2.0",
+    "scipy",
+    "safetensors",
+    "PyYAML",
+    "einops",
+    "huggingface_hub",
+    "opencv-python-headless",
+    "matplotlib",
+    "imageio",
+    "imageio-ffmpeg",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+gamma-reconstruct = "gamma4d.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gamma4d*"]
+
+[tool.setuptools.package-data]
+gamma4d = ["configs/*.yaml", "_vendor/*/LICENSE*"]
